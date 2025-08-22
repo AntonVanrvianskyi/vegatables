@@ -1,0 +1,8 @@
+import axios from 'axios';
+
+export const API_URL =
+  import.meta.env.VITE_PUBLIC_API_URL || 'http://localhost:5175/';
+
+const api = axios.create({ baseURL: API_URL });
+
+export default api;

@@ -1,35 +1,54 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Navigate,
+  Route,
+  RouterProvider,
+} from 'react-router-dom';
+import routes from './lib/constants/routes';
+import Layout from './view/layouts/MainLayout.tsx';
+import RandomVegatables from './view/pages/RandomVegatables.tsx';
+import VegatableDetails from './view/pages/VegetableDetails.tsx';
+import DetailsLayout from './view/layouts/DetailsLayout.tsx';
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route element={<Layout />} path={routes.index}>
+        <Route
+          index
+          element={<Navigate to={routes.vegatables.index} replace />}
+        />
+        <Route element={<RandomVegatables />} path={routes.vegatables.index} />
+        {/*<Route*/}
+        {/*  element={<VegatableDetails />}*/}
+        {/*  path={routes.vegatable(':userId').index}*/}
+        {/*/>*/}
+      </Route>
+      <Route
+        element={<DetailsLayout />}
+        path={routes.vegatable(':vegatableId').index}
+      >
+        {/*<Route*/}
+        {/*  index*/}
+        {/*  element={<Navigate to={routes.vegatables.index} replace />}*/}
+        {/*/>*/}
+        {/*<Route element={<RandomVegatables />} path={routes.vegatables.index} />*/}
+        <Route
+          element={<VegatableDetails />}
+          path={routes.vegatable(':vegatableId').index}
+        />
+      </Route>
+    </>,
+  ),
+);
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <RouterProvider router={router} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
